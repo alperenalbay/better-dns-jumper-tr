@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here.
 
+## [0.5.2] - 2026-12-18
+
+### Added
+
+- **Türkçe yerelleştirme ve dil seçimi.** Arayüz, modallar ve açıklamalar TR/EN
+  olarak kullanılabilir; tercih kaydedilir.
+- **Türkiye odaklı DNS sunucu listesi ve hazır engelleme kuralları.** Kullanılabilir
+  Türkiye bağlantısına uygun sunucular varsayılan listeye alındı; yaygın reklam ve
+  takip alan adları için kapalı kurallar hazırlandı.
+- **DNS benchmark araçları.** Windows PowerShell ve batch betikleriyle DNS
+  sunucularının gecikme ve cevap performansını ölçme desteği eklenmiştir.
+
+### Fixed
+
+- Hickory DNS bağımlılıkları 0.25.2 sürümüne sabitlenerek API uyumsuzlukları giderildi.
+- Tauri güncelleyici uç noktası bu fork'un release alanını gösterecek şekilde düzeltildi.
+- Varsayılan kurallar ilk açılışta güvenli biçimde seed edilir ve hiçbir tanımlı kural
+  kullanıcı açmadan etkinleşmez.
+
+[0.5.2]: https://github.com/alperenalbay/better-dns-jumper-tr/releases/tag/v0.5.2
+
 ## [0.5.1] - 2026-08-21
 
 Fixes for regressions in 0.5.0, all found on real hardware.

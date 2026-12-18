@@ -1,7 +1,7 @@
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/ho3einwave/better-dns-jumper/total?style=for-the-badge&color=blue)
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/ho3einwave/better-dns-jumper/release.yml?style=for-the-badge)
-![GitHub package.json dynamic](https://img.shields.io/github/package-json/version/ho3einwave/better-dns-jumper?style=for-the-badge)
-![GitHub Repo stars](https://img.shields.io/github/stars/ho3einwave/better-dns-jumper?style=for-the-badge&logo=github&color=%23f7d000)
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/alperenalbay/better-dns-jumper-tr/total?style=for-the-badge&color=blue)
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/alperenalbay/better-dns-jumper-tr/release.yml?style=for-the-badge)
+![GitHub package.json dynamic](https://img.shields.io/github/package-json/version/alperenalbay/better-dns-jumper-tr?style=for-the-badge)
+![GitHub Repo stars](https://img.shields.io/github/stars/alperenalbay/better-dns-jumper-tr?style=for-the-badge&logo=github&color=%23f7d000)
 
 
 # Better DNS Jumper — Türkçe (TR)

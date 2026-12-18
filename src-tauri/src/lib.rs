@@ -177,10 +177,7 @@ pub fn run() {
                                 });
                             }
                         }
-                        store.set(
-                            "rules",
-                            serde_json::to_value(&defaults).unwrap_or_default(),
-                        );
+                        store.set("rules", serde_json::to_value(&defaults).unwrap_or_default());
                         if let Err(e) = store.save() {
                             error!("Failed to persist default DNS rules: {}", e);
                         }

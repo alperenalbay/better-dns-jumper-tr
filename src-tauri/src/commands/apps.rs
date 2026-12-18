@@ -1,8 +1,8 @@
 use crate::error::AppResult;
 use crate::types::InstalledApp;
+use std::collections::BTreeSet;
 use std::net::ToSocketAddrs;
 use std::time::{Duration, Instant};
-use std::collections::BTreeSet;
 use windows::core::PCWSTR;
 use windows::Win32::System::Registry::{
     RegCloseKey, RegEnumKeyExW, RegOpenKeyExW, RegQueryValueExW, HKEY, HKEY_CURRENT_USER,
@@ -56,7 +56,11 @@ unsafe fn open_key(root: HKEY, subkey: &str) -> Option<HKEY> {
     }
 }
 
-unsafe fn enumerate_uninstall(hkey: HKEY, seen: &mut BTreeSet<String>, apps: &mut Vec<InstalledApp>) {
+unsafe fn enumerate_uninstall(
+    hkey: HKEY,
+    seen: &mut BTreeSet<String>,
+    apps: &mut Vec<InstalledApp>,
+) {
     let mut index = 0u32;
     loop {
         let mut name_buf = vec![0u16; 256];
@@ -83,7 +87,15 @@ unsafe fn enumerate_uninstall(hkey: HKEY, seen: &mut BTreeSet<String>, apps: &mu
         let full = subkey_name.clone();
         let mut sub_hkey = HKEY::default();
         let wide: Vec<u16> = full.encode_utf16().chain(std::iter::once(0)).collect();
-        if RegOpenKeyExW(hkey, PCWSTR(wide.as_ptr()), Some(0), KEY_READ, &mut sub_hkey).is_err() {
+        if RegOpenKeyExW(
+            hkey,
+            PCWSTR(wide.as_ptr()),
+            Some(0),
+            KEY_READ,
+            &mut sub_hkey,
+        )
+        .is_err()
+        {
             continue;
         }
 
@@ -127,7 +139,9 @@ pub fn test_tcp_connect(host: String, port: u16) -> AppResult<usize> {
         .map_err(|e| crate::error::AppError::invalid(format!("resolve failed: {}", e)))?
         .collect();
     if addrs.is_empty() {
-        return Err(crate::error::AppError::invalid("no addresses resolved".to_string()));
+        return Err(crate::error::AppError::invalid(
+            "no addresses resolved".to_string(),
+        ));
     }
     let start = Instant::now();
     let mut last_err = None;
@@ -175,7 +189,10 @@ fn is_system_component(name: &str, publisher: Option<&str>) -> bool {
 }
 
 unsafe fn query_string(hkey: HKEY, value_name: &str) -> Option<String> {
-    let name_wide: Vec<u16> = value_name.encode_utf16().chain(std::iter::once(0)).collect();
+    let name_wide: Vec<u16> = value_name
+        .encode_utf16()
+        .chain(std::iter::once(0))
+        .collect();
     let mut ty = REG_VALUE_TYPE::default();
     let mut size: u32 = 0;
     // first call to get size
